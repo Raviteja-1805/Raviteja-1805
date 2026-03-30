@@ -1,0 +1,13 @@
+clc;
+clear all;
+num = [0.027];
+den = [1 0.00997 0.01326];
+[A,B,C,D] = tf2ss(num,den);
+G = ss(A,B,C,D);
+s = tf('s');
+Ws = (0.5*s+0.015)/(s+0.00015);
+Wt = (s+100)/(s+200);
+Wu =[];
+P = augtf(G,Ws,Wt,Wu);
+K = hinfsyn(P,1,1);
+K_tf = tf(K);
